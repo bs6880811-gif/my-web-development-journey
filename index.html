@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Motivation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  body{
+  background: linear-gradient(
+    135deg,
+    #0f172a,
+    #1e293b,
+    #7c3aed
+  );
+
+  color: white;
+
+  font-family: 'Poppins', sans-serif;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  height: 100vh;
+  margin: 0;
+}
+
+.card{
+  width: 350px;
+
+  padding: 25px;
+
+  text-align: center;
+
+  border-radius: 20px;
+
+  background: rgba(255,255,255,0.08);
+
+  backdrop-filter: blur(12px);
+
+  box-shadow:
+    0 0 20px rgba(124,58,237,.6),
+    0 0 40px rgba(124,58,237,.3);
+}
+
+#characterImg{
+  width: 140px;
+  height: 140px;
+
+  object-fit: cover;
+
+  border-radius: 60px;
+
+  border: 3px solid white;
+
+  box-shadow:
+    0 0 15px white,
+    0 0 30px #7c3aed;
+
+  margin-bottom: 15px;
+}
+
+h1{
+  color: #00ffff;
+
+  text-shadow:
+    0 0 10px #00ffff,
+    0 0 20px #00ffff;
+}
+#quote{
+  margin-top: 20px;
+
+  font-size: 18px;
+
+  color: #f8fafc;
+
+  line-height: 1.6;
+  opacity: 1;
+transition: all 0.5s ease;
+}
+button{
+  padding: 12px 24px;
+
+  border: none;
+
+  border-radius: 10px;
+
+  background: #7c3aed;
+
+  color: white;
+
+  cursor: pointer;
+
+  transition: 0.3s;
+}
+
+button:hover{
+  transform: scale(1.08);
+
+  box-shadow:
+    0 0 10px #7c3aed,
+    0 0 20px #7c3aed,
+    0 0 40px #7c3aed;
+}
+.card:hover{
+  transform: translateY(-5px);
+
+  transition: 0.3s;
+}
+#quote{
+  color: #f59e0b;
+  text-shadow:
+    0 0 10px #f59e0b,
+    0 0 20px #f59e0b;
+  transition: all 0.3s ease;
+
+}
+#characterImg{
+  transition: all 0.4s ease;
+  opacity: 1;
+transition: all 0.5s ease;
+}
+
+.card{
+  transition: all 0.3s ease;
+}
+</style>
+
+</head>
+<body>
+<div class ="card">
+
+	<h1>Motivational Anime Quotes </h1>
+	
+	<img id="characterImg" src="goku.jpg" width="120">
+	<p id="quote">
+  "Train harder today so your future self can thank you."- Goku
+</p>
+	<button id ="btn">New Quote</button>
+	</div>
+	<script>
+	  let quotes = [
+  {
+  quote: "Train harder today so your future self can thank you.",
+  character: "Goku",
+  image: "goku.jpg",
+  color: "#f59e0b"
+},
+{
+  quote: "Your biggest competition is the person you were yesterday.",
+  character: "Vegeta",
+  image: "vegeta.jpg",
+  color: "#3b82f6"
+},
+{
+  quote: "No matter how many times you fail, stand up and try again.",
+  character: "Naruto Uzumaki",
+  image: "naruto.jpg",
+  color: "#f97316"
+},
+{
+  quote: "The pain of training is temporary, but the pride of improvement lasts.",
+  character: "Rock Lee",
+  image: "lee.jpg",
+  color: "#22c55e"
+},
+{
+  quote: "Success comes from consistency, not motivation.",
+  character: "Kakashi Hatake",
+  image: "kakashi.jpg",
+  color: "#94a3b8"
+},
+{
+  quote: "Discipline is doing what needs to be done even when you don't feel like it.",
+  character: "Toji Fushiguro",
+  image: "toji.jpg",
+  color: "#10b981"
+},
+{
+  quote: "Strength is built one workout, one day, and one challenge at a time.",
+  character: "Aoi Todo",
+  image: "todo.jpg",
+  color: "#ef4444"
+},
+{
+  quote: "A strong mind creates a strong body.",
+  character: "Levi Ackerman",
+  image: "levi.jpg",
+  color: "#06b6d4"
+},
+{
+  quote: "Don't wait for the perfect moment. Start now.",
+  character: "Monkey D. Luffy",
+  image: "luffy.jpg",
+  color: "#dc2626"
+},
+{
+  quote: "The weight you lift today becomes the strength you carry tomorrow.",
+  character: "Yuji Itadori",
+  image: "yuji.jpg",
+  color: "#ec4899"
+},
+{
+  quote: "Fear disappears when preparation begins.",
+  character: "Jiraiya",
+  image: "jiraya.jpg",
+  color: "#a855f7"
+},
+{
+  quote: "Keep moving forward even when the path is difficult.",
+  character: "Eren Yeager",
+  image: "eren.jpg",
+  color: "#64748b"
+},
+{
+  quote: "Every small step forward is still progress.",
+  character: "Izuku Midoriya",
+  image: "deku.jpg",
+  color: "#14b8a6"
+}
+];
+let usedQuotes = [0];
+	  
+	let quoteElement =
+	 document.getElementById("quote");
+	 
+	 let characterImg =
+	 document.getElementById("characterImg")
+	  
+	  let btn =
+	  document.getElementById("btn");
+	  
+	  btn.addEventListener("click", function() {
+
+  if (usedQuotes.length === quotes.length) {
+    usedQuotes = [];
+  }
+
+  let randomIndex;
+
+  do {
+    randomIndex = Math.floor(Math.random() * quotes.length);
+  } while (usedQuotes.includes(randomIndex));
+
+  usedQuotes.push(randomIndex);
+
+  let randomQuote = quotes[randomIndex];
+
+  quoteElement.style.opacity = "0";
+  characterImg.style.opacity = "0";
+
+  setTimeout(() => {
+
+    quoteElement.innerHTML =
+    `"${randomQuote.quote}" <br><br>
+    <b>- ${randomQuote.character}</b>`;
+
+    characterImg.src = randomQuote.image;
+
+    quoteElement.style.color = randomQuote.color;
+
+    quoteElement.style.textShadow =
+    `0 0 10px ${randomQuote.color},
+     0 0 20px ${randomQuote.color}`;
+
+    characterImg.style.boxShadow =
+    `0 0 15px ${randomQuote.color},
+     0 0 30px ${randomQuote.color}`;
+
+    quoteElement.style.opacity = "1";
+    characterImg.style.opacity = "1";
+
+  }, 300);
+
+});
+	 
+	</script>
+</body>
+</html>
